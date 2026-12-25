@@ -29,11 +29,17 @@
           document.documentElement.dataset.theme = "dark";
       } catch {}
     </script>
-    <link rel="stylesheet" href="assets/site.css?v=26.12.2" />
-    <script defer src="assets/site.js?v=26.12.2"></script>
-    <script defer src="assets/sculpture.js?v=26.12.2"></script>
+    <link rel="stylesheet" href="assets/site.css?v=26.12.3" />
+    <script defer src="assets/site.js?v=26.12.3"></script>
+    <script defer src="assets/sculpture.js?v=26.12.3"></script>
     <script defer src="assets/codefield.js?v=1"></script>
-    <script defer src="assets/story.js?v=1"></script>
+    <link rel="stylesheet" href="assets/explorer.css?v=1" />
+    <link rel="stylesheet" href="assets/guide.css?v=1" />
+    <script defer src="assets/repo-snapshot.js?v=1"></script>
+    <script defer src="assets/github-data.js?v=1"></script>
+    <script defer src="assets/repositories.js?v=1"></script>
+    <script defer src="assets/story.js?v=2"></script>
+    <script defer src="assets/guide.js?v=1"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -56,6 +62,7 @@
     </script>
   </head>
   <body id="home">
+    <div class="guide" hidden aria-hidden="true"><canvas width="512" height="512"></canvas></div>
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
       <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
@@ -75,8 +82,8 @@
       <div class="wrap bar">
         <a class="logo" href="#home" aria-label="Dimitrios Devliotis home">DD<span>.</span></a>
         <nav id="nav" aria-label="Main">
-          <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a
-          ><a href="#contact">Contact</a>
+          <a href="#work">Work</a><a href="#repositories">GitHub</a><a href="#about">About</a
+          ><a href="#experience">Experience</a><a href="#contact">Contact</a>
         </nav>
         <div class="tools">
           <button class="icon" id="effects" aria-label="Pause page motion" title="Pause page motion">
@@ -139,8 +146,8 @@
       <section class="block" id="work">
         <div class="heading">
           <h2>Selected work<span>.</span></h2>
-          <a class="textLink" href="https://github.com/Azzurre"
-            >View GitHub <svg><use href="#out" /></svg
+          <a class="textLink" href="#repositories"
+            >Repositories <svg><use href="#out" /></svg
           ></a>
         </div>
         <div class="projects" id="case-studies">
@@ -315,27 +322,90 @@
             </dialog>
           </article>
         </div>
-        <details class="repos">
-          <summary>
-            More on GitHub <svg><use href="#plus" /></svg>
-          </summary>
-          <div id="repo-list">
-            <a href="https://github.com/Azzurre/World-Cup-Predictor"
-              >World Cup Predictor <span>Python ↗</span></a
-            >
-            <a href="https://github.com/Azzurre/Sentiment_analyse"
-              >Sentiment Analysis <span>Python ↗</span></a
-            >
-            <a href="https://github.com/Azzurre/Weather_App">Weather App <span>JavaScript ↗</span></a>
+      </section>
+      <section class="block" id="repositories" aria-labelledby="repo-heading">
+        <div class="repo-panel">
+          <div class="repo-heading">
+            <h2 id="repo-heading">Repositories<span>.</span></h2>
+            <a href="https://github.com/Azzurre?tab=repositories" class="textLink"
+              >@Azzurre <svg><use href="#out" /></svg
+            ></a>
           </div>
-        </details>
+          <div class="feed-line">
+            <div role="status" id="connection">Checking GitHub…</div>
+            <button
+              class="refresh"
+              id="refresh"
+              aria-label="Refresh from GitHub"
+              title="Refresh from GitHub"
+            >
+              <svg viewBox="0 0 24 24"><path d="M20 7v5h-5m5-1a8 8 0 1 0-1.7 6.4" /></svg>Refresh
+            </button>
+          </div>
+          <div class="repo-filters" role="search" aria-label="Filter repositories">
+            <label class="search">
+              <svg viewBox="0 0 24 24">
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6" />
+              </svg>
+              <input
+                type="search"
+                id="find-repo"
+                placeholder="Find a repository"
+                aria-label="Search repositories"
+                autocomplete="off"
+              />
+            </label>
+            <label
+              ><select id="language" aria-label="Programming language">
+                <option value="">All languages</option>
+              </select></label
+            >
+            <label
+              ><select id="origin" aria-label="Repository type">
+                <option value="">All types</option>
+                <option value="own">Originals</option>
+                <option value="fork">Forks</option>
+              </select></label
+            >
+            <label class="sort"
+              ><select id="order" aria-label="Sort repositories">
+                <option value="new">Latest commit</option>
+                <option value="push">Last pushed</option>
+                <option value="count">Most commits</option>
+                <option value="name">Name A–Z</option>
+              </select></label
+            >
+          </div>
+          <div class="metrics">
+            <span id="repo-summary" aria-live="polite"></span
+            ><button id="reset-filters" hidden>Clear filters</button>
+          </div>
+          <div id="repo-list" aria-label="Public repositories"></div>
+          <noscript
+            ><a class="textLink" href="https://github.com/Azzurre?tab=repositories"
+              >Browse all repositories on GitHub ↗</a
+            ></noscript
+          >
+          <div class="repo-footer">
+            <p>Counts include all contributors on each default branch.</p>
+            <div class="pages" role="group" aria-label="Repository pages">
+              <button class="icon" id="older" aria-label="Previous page">
+                <svg class="back"><use href="#arrow" /></svg>
+              </button>
+              <span id="page"></span>
+              <button class="icon" id="newer" aria-label="Next page">
+                <svg><use href="#arrow" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
       </section>
       <section class="block split" id="about">
         <div class="story-art">
           <h2>About me<span>.</span></h2>
           <div class="hand" aria-hidden="true">
             <img src="assets/hand/poster.webp" loading="lazy" width="800" height="800" alt="" />
-            <canvas width="640" height="640" id="gesture"></canvas>
           </div>
           <div class="chapters" role="group" aria-label="About me chapters">
             <a href="#motivation" aria-label="What motivates me">01</a>

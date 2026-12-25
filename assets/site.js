@@ -61,41 +61,6 @@ document.querySelectorAll("dialog").forEach((dialog) => {
   };
 });
 
-// Keep the static links usable if GitHub is offline or rate-limited.
-const repos = document.querySelector(".repos");
-repos.addEventListener(
-  "toggle",
-  async () => {
-    if (!repos.open) return;
-    try {
-      const res = await fetch("https://api.github.com/users/Azzurre/repos?sort=pushed&per_page=100");
-      if (!res.ok) return;
-      const data = await res.json();
-      const items = data.filter(
-        (repo) =>
-          !repo.fork &&
-          !repo.archived &&
-          repo.size > 0 &&
-          !["azzurre.github.io", "Rag", "LiftLens", "TopDown"].includes(repo.name),
-      );
-      if (!items.length) return;
-      const rows = items.map((repo) => {
-        const a = document.createElement("a"),
-          info = document.createElement("span");
-        a.href = "https://github.com/Azzurre/" + encodeURIComponent(repo.name);
-        a.textContent = repo.name.replace(/[-_]/g, " ");
-        info.textContent = (repo.language || "GitHub") + " ↗";
-        a.append(info);
-        return a;
-      });
-      document.querySelector("#repo-list").replaceChildren(...rows);
-    } catch {
-      /* Keep the static list. */
-    }
-  },
-  { once: true },
-);
-
 const effects = document.getElementById("effects");
 const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
 function effectLabel() {

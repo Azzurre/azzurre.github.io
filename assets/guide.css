@@ -1,0 +1,72 @@
+/* Fixed layer follows the section anchors without intercepting links or gestures. */
+.guide {
+  position: fixed;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: 512px;
+  height: 512px;
+  pointer-events: none;
+  will-change: transform;
+  transform-origin: 0 0;
+  contain: strict;
+}
+.guide canvas,
+.guide img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.32s ease;
+}
+.guide img.show,
+.guide.live canvas {
+  opacity: 1;
+}
+.guide.live img.show {
+  opacity: 0;
+}
+.guide:before {
+  content: "";
+  position: absolute;
+  inset: 9% 0 0;
+  background: radial-gradient(ellipse, #3951f620, transparent 69%);
+}
+
+html[data-guide] .hand img {
+  visibility: hidden;
+}
+html[data-guide] .hand::before {
+  display: none;
+}
+html[data-guide] #art {
+  width: 62%;
+  height: 46%;
+  top: -3%;
+  left: 23%;
+  filter: drop-shadow(0 7px 12px #445afe35);
+}
+html[data-guide] figcaption {
+  z-index: 4;
+}
+@media (max-width: 800px) {
+  html[data-guide] #art {
+    height: 44%;
+    width: 60%;
+    left: 24%;
+    top: -1%;
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .guide {
+    display: none !important;
+  }
+}
+@media print {
+  .guide,
+  #codefield {
+    display: none !important;
+  }
+}

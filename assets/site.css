@@ -191,7 +191,6 @@ footer a:hover,
 .textLink:hover,
 .project h3 button:hover,
 summary:hover,
-#repo-list a:hover,
 nav a.active {
   color: var(--accent);
 }
@@ -461,41 +460,6 @@ body:has(dialog[open]) {
 .modal a {
   margin-top: 22px;
   color: var(--accent);
-}
-.repos {
-  margin-top: 46px;
-  border-block: 1px solid var(--line);
-}
-summary {
-  list-style: none;
-  padding: 22px 0;
-  font-size: 21px;
-  font-weight: 550;
-  letter-spacing: -0.04em;
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-summary svg {
-  width: 23px;
-  height: 23px;
-}
-details[open] summary svg {
-  transform: rotate(45deg);
-}
-#repo-list a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 16px 0;
-  border-top: 1px solid var(--line);
-  overflow-wrap: anywhere;
-}
-#repo-list span {
-  font-size: 14px;
-  color: var(--muted);
-  text-align: right;
 }
 .split {
   display: grid;
@@ -839,7 +803,6 @@ footer small {
   inset: 12% 4% 2%;
   background: radial-gradient(ellipse, rgba(53, 87, 255, 0.13), transparent 68%);
 }
-.hand canvas,
 .hand img {
   display: block;
   position: absolute;
@@ -848,15 +811,6 @@ footer small {
   left: -8%;
   top: -7%;
   filter: drop-shadow(0 16px 15px #1e378d24);
-}
-.hand canvas {
-  visibility: hidden;
-}
-.hand.ready canvas {
-  visibility: visible;
-}
-.hand.ready img {
-  visibility: hidden;
 }
 .chapters {
   display: flex;
