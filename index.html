@@ -1,635 +1,408 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101318" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dimitrios Devliotis — Software Developer &amp; AI Graduate</title>
     <meta
       name="description"
-      content="Portfolio for Dimitrios Devliotis, a software developer and Artificial Intelligence MSc candidate building games, AI systems, web applications, and interactive software."
+      content="Software developer in Staines, UK. Explore my MSc research on clustering, FightIQ retrieval system, LiftLens video analysis and Unity game development."
     />
-    <meta property="og:title" content="Dimitrios Devliotis | Software Developer" />
+    <meta name="theme-color" content="#fafaf8" />
+    <meta property="og:title" content="Dimitrios Devliotis — Software Developer &amp; AI Graduate" />
     <meta
       property="og:description"
-      content="Modern portfolio showcasing AI projects, software engineering work, GitHub activity, CV, and contact details."
+      content="Selected work in machine learning, computer vision and games."
     />
-    <meta property="og:type" content="website" />
     <meta property="og:url" content="https://azzurre.github.io/" />
-    <meta property="og:image" content="https://avatars.githubusercontent.com/u/37148783?v=4" />
-    <title>Dimitrios Devliotis | Software Developer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="/manifest.json" />
+    <meta property="og:image" content="https://azzurre.github.io/assets/preview.png" />
+    <link rel="canonical" href="https://azzurre.github.io/" />
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
     <script>
-      (function () {
-        const saved = localStorage.getItem("portfolio-theme");
-        const preferredDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        const theme = saved || (preferredDark ? "dark" : "light");
-        document.documentElement.dataset.theme = theme;
-      })();
+      try {
+        const mode = localStorage.getItem("portfolio-theme");
+        if (mode === "dark" || (!mode && matchMedia("(prefers-color-scheme: dark)").matches))
+          document.documentElement.dataset.theme = "dark";
+      } catch {}
     </script>
-    <link rel="stylesheet" href="/assets/site.css?v=20260515-no-progress-bar" />
+    <link rel="stylesheet" href="assets/site.css?v=26.12" />
+    <script defer src="assets/site.js?v=26.12"></script>
+    <script defer src="assets/sculpture.js?v=26.12"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Dimitrios Devliotis",
-        "jobTitle": "Software Developer",
         "url": "https://azzurre.github.io/",
-        "email": "mailto:dimitrios.devliotis@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Staines-upon-Thames",
-          "addressCountry": "GB"
-        },
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "Royal Holloway, University of London"
-        },
-        "sameAs": [
-          "https://github.com/Azzurre",
-          "https://uk.linkedin.com/in/dimitriosdevliotis"
-        ],
+        "jobTitle": "Software Developer",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Royal Holloway, University of London" },
+        "sameAs": ["https://github.com/Azzurre", "https://www.linkedin.com/in/dimitriosdevliotis/"],
         "knowsAbout": [
-          "Artificial Intelligence",
+          "Artificial intelligence",
+          "Computer vision",
           "Python",
-          "React",
-          "TypeScript",
-          "JavaScript",
-          "C#",
           "Unity",
-          "Game Development",
-          "Procedural Generation",
-          "Node.js",
-          "AWS",
-          "Computer Vision",
-          "Cybersecurity"
+          "C#",
+          "React",
+          "TypeScript"
         ]
       }
     </script>
   </head>
-  <body>
-    <canvas class="ambient-canvas" id="ambient-canvas" aria-hidden="true"></canvas>
-    <a class="skip-link" href="#work">Skip to work</a>
-    <header class="site-header">
-      <nav class="nav-shell" aria-label="Main navigation">
-        <a class="brand" href="#home" aria-label="Dimitrios Devliotis home">
-          <span class="brand-mark">DD</span>
-          <span class="brand-copy">
-            <strong>Dimitrios Devliotis</strong>
-            <small>Software Developer</small>
-          </span>
-        </a>
-
-        <div class="nav-links">
-          <a href="#work">Work</a>
-          <a href="#case-studies">Case Studies</a>
-          <a href="#role-fit">Role Fit</a>
-          <a href="#skills">Skills</a>
-          <a href="#timeline">Story</a>
-          <a href="#cv">CV</a>
-          <a href="#contact">Contact</a>
-        </div>
-
-        <div class="nav-actions">
-          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="true">
-            <span class="toggle-track" aria-hidden="true"><span></span></span>
-            <span id="theme-label">Dark</span>
+  <body id="home">
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z" /></symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3" /></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="m7 5 12 7-12 7Z" fill="currentColor" /></symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16" /></symbol>
+    </svg>
+    <a class="skip" href="#work">Skip to work</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="#home" aria-label="Dimitrios Devliotis home">DD<span>.</span></a>
+        <nav id="nav" aria-label="Main">
+          <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a
+          ><a href="#contact">Contact</a>
+        </nav>
+        <div class="tools">
+          <button class="icon" id="theme" aria-label="Toggle dark mode">
+            <svg><use href="#moon" /></svg>
           </button>
-          <a class="nav-button" href="https://github.com/Azzurre" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn cv" href="assets/resume.pdf" target="_blank" rel="noopener"
+            >View CV <svg><use href="#out" /></svg
+          ></a>
+          <button
+            class="icon"
+            id="menuBtn"
+            aria-controls="nav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <svg><use href="#menu" /></svg>
+          </button>
         </div>
-      </nav>
+      </div>
     </header>
-
-    <main id="home">
-      <section class="section hero-section">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">Staines, UK / Royal Holloway AI MSc candidate</p>
-          <h1>Dimitrios Devliotis</h1>
-          <p class="hero-lede">
-            Software developer building practical AI systems, games, clean web products, security
-            tooling, and interactive experiences with a strong design mindset.
+    <main class="wrap">
+      <section class="hero" aria-label="Introduction">
+        <div class="intro">
+          <div class="status"><i></i>Available for work</div>
+          <h1>Dimitrios<br />Devliotis<span>.</span></h1>
+          <p>
+            Software developer and AI MSc graduate based in Staines, UK. I build AI tools, computer vision
+            systems and games.
           </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#case-studies">Read case studies</a>
-            <a class="button secondary" href="#work">See projects</a>
+          <div class="actions">
+            <a class="btn primary" href="#work"
+              >Explore work <svg class="down"><use href="#arrow" /></svg
+            ></a>
+            <a class="btn" href="#contact"
+              >Get in touch <svg><use href="#out" /></svg
+            ></a>
           </div>
         </div>
-
-        <aside class="hero-panel reveal delay-1" aria-label="Profile summary">
-          <div class="portrait-row">
-            <img
-              class="portrait"
-              src="https://avatars.githubusercontent.com/u/37148783?v=4"
-              alt="Dimitrios Devliotis GitHub avatar"
-              width="144"
-              height="144"
-            />
+        <figure class="sculpture">
+          <canvas id="art" aria-label="A rotating blue mathematical sculpture"></canvas>
+          <figcaption>
+            <span id="shape" aria-live="polite">01 / Trefoil</span>
             <div>
-              <p class="panel-label">Open to</p>
-              <h2>Software, AI, game development, frontend, and graduate developer roles.</h2>
+              <button class="icon" id="prev" aria-label="Previous shape">
+                <svg class="back"><use href="#arrow" /></svg>
+              </button>
+              <button class="icon" id="motion" aria-label="Pause rotation">
+                <svg><use href="#pause" /></svg>
+              </button>
+              <button class="icon" id="next" aria-label="Next shape">
+                <svg><use href="#arrow" /></svg>
+              </button>
             </div>
-          </div>
-          <div class="live-signal" aria-label="Current focus: AI systems, game development, and polished web products">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span id="live-signal-text">Building polished AI, game, and web systems.</span>
-          </div>
-          <div class="signal-grid" aria-label="Current profile highlights">
-            <div>
-              <span id="repo-count" data-count-to="9">9</span>
-              <small>active repos</small>
-            </div>
-            <div>
-              <span>AI MSc</span>
-              <small>in progress</small>
-            </div>
-            <div>
-              <span>2024</span>
-              <small>BSc Computer Science</small>
-            </div>
-            <div>
-              <span data-count-to="2">2</span>
-              <small>fluent languages</small>
-            </div>
-          </div>
-        </aside>
+          </figcaption>
+        </figure>
       </section>
-
-      <section class="section proof-strip" aria-label="Profile facts">
+      <section class="block" id="work">
+        <div class="heading">
+          <h2>Selected work<span>.</span></h2>
+          <a class="textLink" href="https://github.com/Azzurre"
+            >View GitHub <svg><use href="#out" /></svg
+          ></a>
+        </div>
+        <div class="projects" id="case-studies">
+          <article class="project">
+            <button
+              class="cover clusters"
+              data-id="clusters"
+              aria-label="Read case study for Clustering from scratch"
+              aria-haspopup="dialog"
+            >
+              <img src="assets/clusters.webp" alt="" width="1080" height="640" />
+              <span
+                ><svg><use href="#out" /></svg
+              ></span>
+            </button>
+            <div class="eyebrow">Machine learning</div>
+            <h3><button data-id="clusters" aria-haspopup="dialog">Clustering from scratch</button></h3>
+            <p>
+              I built a Gaussian mixture model in Python and NumPy and compared it with three other methods
+              for my MSc dissertation.
+            </p>
+            <dialog id="clusters" aria-labelledby="title-clusters">
+              <div class="modal">
+                <form method="dialog">
+                  <button class="icon" aria-label="Close case study">
+                    <svg><use href="#close" /></svg>
+                  </button>
+                </form>
+                <div class="eyebrow">Machine learning</div>
+                <h3 id="title-clusters">Clustering from scratch</h3>
+                <strong>How well can an algorithm recover groups without seeing the labels?</strong>
+                <p>
+                  I implemented expectation-maximisation, then compared the model with K-Means, hierarchical
+                  clustering and DBSCAN across four datasets. I repeated the experiments with 30 random
+                  seeds to see how much the starting conditions mattered.
+                </p>
+                <p>
+                  On clean synthetic data, the model reached 99.67% training accuracy. K-Means scored higher
+                  on Iris and Wine. The mixture model’s strength was showing when a point could plausibly
+                  belong to more than one group.
+                </p>
+                <div class="tech">Python · NumPy · Statistical modelling</div>
+              </div>
+            </dialog>
+          </article>
+          <article class="project">
+            <button
+              class="cover fight"
+              data-id="fight"
+              aria-label="Read case study for FightIQ"
+              aria-haspopup="dialog"
+            >
+              <img src="assets/fight.webp" alt="" width="1080" height="640" />
+              <span
+                ><svg><use href="#out" /></svg
+              ></span>
+            </button>
+            <div class="eyebrow">Applied AI</div>
+            <h3><button data-id="fight" aria-haspopup="dialog">FightIQ</button></h3>
+            <p>
+              A local question-answering tool that checks documents first and searches the web when the
+              closest match is weak.
+            </p>
+            <dialog id="fight" aria-labelledby="title-fight">
+              <div class="modal">
+                <form method="dialog">
+                  <button class="icon" aria-label="Close case study">
+                    <svg><use href="#close" /></svg>
+                  </button>
+                </form>
+                <div class="eyebrow">Applied AI</div>
+                <h3 id="title-fight">FightIQ</h3>
+                <strong>How do you answer a fight question when your local sources fall short?</strong>
+                <p>
+                  I split documents into overlapping passages and indexed their embeddings in ChromaDB.
+                  FightIQ compares the closest match against a distance threshold to decide when to search
+                  the web.
+                </p>
+                <p>
+                  Ollama receives the retrieved passages with their sources. The interface lets readers
+                  check where the answer came from, and the search results can be indexed for future
+                  questions.
+                </p>
+                <div class="tech">Python · ChromaDB · Ollama · Streamlit</div>
+                <a class="textLink" href="https://github.com/Azzurre/Rag"
+                  >View repository <svg><use href="#out" /></svg
+                ></a>
+              </div>
+            </dialog>
+          </article>
+          <article class="project">
+            <button
+              class="cover lift"
+              data-id="lift"
+              aria-label="Read case study for LiftLens"
+              aria-haspopup="dialog"
+            >
+              <img src="assets/lift.webp" alt="" width="1080" height="640" loading="lazy" />
+              <span
+                ><svg><use href="#out" /></svg
+              ></span>
+            </button>
+            <div class="eyebrow">Computer vision</div>
+            <h3><button data-id="lift" aria-haspopup="dialog">LiftLens</button></h3>
+            <p>
+              A video analysis API that tracks squat depth, consistency and left-to-right differences in
+              movement.
+            </p>
+            <dialog id="lift" aria-labelledby="title-lift">
+              <div class="modal">
+                <form method="dialog">
+                  <button class="icon" aria-label="Close case study">
+                    <svg><use href="#close" /></svg>
+                  </button>
+                </form>
+                <div class="eyebrow">Computer vision</div>
+                <h3 id="title-lift">LiftLens</h3>
+                <strong>What can you learn about a squat from a single video?</strong>
+                <p>
+                  I built a FastAPI endpoint for video uploads. OpenCV reads the frames and MediaPipe tracks
+                  landmarks. The analysis engine checks visibility before calculating joint angles.
+                </p>
+                <p>
+                  The API returns a summary of depth and movement across repetitions. The classifications
+                  use simple angle thresholds, so camera position and landmark visibility affect the
+                  feedback.
+                </p>
+                <div class="tech">Python · FastAPI · MediaPipe · OpenCV</div>
+                <a class="textLink" href="https://github.com/Azzurre/LiftLens"
+                  >View repository <svg><use href="#out" /></svg
+                ></a>
+              </div>
+            </dialog>
+          </article>
+          <article class="project">
+            <button
+              class="cover asteroid"
+              data-id="asteroid"
+              aria-label="Read case study for Asteroid Miner"
+              aria-haspopup="dialog"
+            >
+              <img src="assets/asteroid.webp" alt="" width="1080" height="640" loading="lazy" />
+              <span
+                ><svg><use href="#out" /></svg
+              ></span>
+            </button>
+            <div class="eyebrow">Game development</div>
+            <h3><button data-id="asteroid" aria-haspopup="dialog">Asteroid Miner</button></h3>
+            <p>
+              A 3D Unity shooter with procedurally generated terrain, enemy AI and reusable game objects.
+            </p>
+            <dialog id="asteroid" aria-labelledby="title-asteroid">
+              <div class="modal">
+                <form method="dialog">
+                  <button class="icon" aria-label="Close case study">
+                    <svg><use href="#close" /></svg>
+                  </button>
+                </form>
+                <div class="eyebrow">Game development</div>
+                <h3 id="title-asteroid">Asteroid Miner</h3>
+                <strong>How do you keep combat responsive as the play space grows?</strong>
+                <p>
+                  I divided the environment into procedurally generated chunks and built enemy spawning and
+                  behaviour systems in C#. The interface updates as the player moves through the level.
+                </p>
+                <p>
+                  Object pooling lets the game reuse objects as encounters change, reducing the work of
+                  creating and destroying them during combat.
+                </p>
+                <div class="tech">Unity · C# · Procedural generation</div>
+              </div>
+            </dialog>
+          </article>
+        </div>
+        <details class="repos">
+          <summary>
+            More on GitHub <svg><use href="#plus" /></svg>
+          </summary>
+          <div id="repo-list">
+            <a href="https://github.com/Azzurre/World-Cup-Predictor"
+              >World Cup Predictor <span>Python ↗</span></a
+            >
+            <a href="https://github.com/Azzurre/Sentiment_analyse"
+              >Sentiment Analysis <span>Python ↗</span></a
+            >
+            <a href="https://github.com/Azzurre/Weather_App">Weather App <span>JavaScript ↗</span></a>
+          </div>
+        </details>
+      </section>
+      <section class="block split" id="about">
+        <h2>About me<span>.</span></h2>
         <div>
-          <span>Current focus</span>
-          <strong>RAG systems, game development, computer vision, and portfolio-grade engineering.</strong>
+          <p class="lead">I like building software that helps people see what’s behind a result.</p>
+          <p>
+            In my MSc research, that meant asking how sure a model was about a cluster. In FightIQ, it means
+            letting someone check the source of an answer. In LiftLens, it’s showing how a squat changes
+            from one rep to the next.
+          </p>
+          <p>
+            Outside software, I lead shifts at Boilerhouse. Seven years in customer service have taught me
+            how to explain a problem, listen and make decisions under pressure. I speak English and Greek.
+          </p>
+          <p>
+            I gave a web security seminar at a student convention in Greece in 2014. More recently, I
+            discussed AI and software development with other members of Royal Holloway&rsquo;s Computer
+            Science Society.
+          </p>
+          <dl id="skills">
+            <dt>AI &amp; data</dt>
+            <dd>Python, NumPy, scikit-learn, OpenCV, ChromaDB</dd>
+            <dt>Web &amp; APIs</dt>
+            <dd>TypeScript, React, Node.js, FastAPI, SQL</dd>
+            <dt>Games</dt>
+            <dd>Unity, C#, procedural generation, enemy AI</dd>
+          </dl>
         </div>
+      </section>
+      <section class="block split" id="experience">
         <div>
-          <span>Game development</span>
-          <strong>Unity, C#, procedural generation, enemy AI behaviour, UI, and performance optimisation.</strong>
+          <h2>Experience<span>.</span></h2>
+          <a class="textLink" id="cv" href="assets/resume.pdf" target="_blank" rel="noopener"
+            >View CV <svg><use href="#out" /></svg
+          ></a>
         </div>
-        <div>
-          <span>Strengths</span>
-          <strong>Problem solving, ownership, creative UI thinking, and resilient teamwork.</strong>
-        </div>
-      </section>
-
-      <section class="section stack-marquee" aria-label="Technical stack">
-        <div class="stack-track">
-          <div class="stack-set">
-            <span>Python</span>
-            <span>Unity</span>
-            <span>C#</span>
-            <span>React</span>
-            <span>TypeScript</span>
-            <span>RAG</span>
-            <span>OpenCV</span>
-            <span>Node.js</span>
-            <span>SQL</span>
-            <span>AWS</span>
-          </div>
-          <div class="stack-set" aria-hidden="true">
-            <span>Python</span>
-            <span>Unity</span>
-            <span>C#</span>
-            <span>React</span>
-            <span>TypeScript</span>
-            <span>RAG</span>
-            <span>OpenCV</span>
-            <span>Node.js</span>
-            <span>SQL</span>
-            <span>AWS</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-grid" id="work">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Selected work</p>
-          <h2>Projects that show range, craft, and technical depth.</h2>
-          <p>
-            A curated view of recent GitHub work, academic projects, and practical tools. Live
-            repository dates are hydrated from GitHub when available, with game-development and AI
-            work brought forward.
-          </p>
-        </div>
-        <div class="project-grid" id="project-grid" aria-live="polite"></div>
-      </section>
-
-      <section class="section case-study-section" id="case-studies">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Case studies</p>
-          <h2>How I approach problems, not just what I built.</h2>
-          <p>
-            A closer look at applied AI, game systems, computer vision, simulation, testing, and
-            clear technical decision-making.
-          </p>
-        </div>
-
-        <div class="case-grid">
-          <article class="case-card feature-case reveal">
-            <div class="case-header">
-              <span>Applied AI</span>
-              <h3>RAG-Based FightIQ System</h3>
-              <p>
-                A Python retrieval augmented generation workflow integrating web search, document
-                ingestion, and LLM-based response generation for domain-specific questions.
-              </p>
-            </div>
-            <div class="case-body">
-              <div>
-                <h4>Problem</h4>
-                <p>
-                  Domain-specific questions need current, relevant context. The goal was to reduce
-                  ungrounded answers by retrieving useful source material before generating a
-                  response.
-                </p>
-              </div>
-              <div>
-                <h4>Approach</h4>
-                <ul class="case-points">
-                  <li>Combined document ingestion, web scraping, text extraction, and structured storage for dynamic knowledge retrieval.</li>
-                  <li>Designed the response flow around retrieval and prompt engineering to improve answer grounding.</li>
-                  <li>Used the project to deepen understanding of end-to-end AI systems and hallucination mitigation.</li>
-                </ul>
-              </div>
-              <div>
-                <h4>What it demonstrates</h4>
-                <p>
-                  Practical AI engineering across data preparation, retrieval design, model
-                  integration, grounding strategy, and readable project structure.
-                </p>
-              </div>
-            </div>
-            <div class="case-footer">
-              <span>Python</span>
-              <span>NLP</span>
-              <span>RAG</span>
-              <span>Web scraping</span>
-              <span>LLM integration</span>
-              <a href="https://github.com/Azzurre/Rag" target="_blank" rel="noreferrer">View repository</a>
-            </div>
+        <div id="timeline">
+          <div class="eyebrow">Education</div>
+          <article>
+            <time>2025 – 2026</time>
+            <h3>MSc Artificial Intelligence</h3>
+            <p>Royal Holloway, University of London</p>
+            <button class="textLink" data-id="clusters" aria-haspopup="dialog">
+              Read about my dissertation <svg><use href="#out" /></svg>
+            </button>
           </article>
-
-          <article class="case-card reveal delay-1">
-            <div class="case-header">
-              <span>Game development</span>
-              <h3>Asteroid Miner</h3>
-              <p>
-                A Unity/C# 3D shooter built around procedural chunk generation, real-time enemy AI
-                behaviour, object pooling, spawning systems, and responsive UI.
-              </p>
-            </div>
-            <div class="case-body">
-              <div>
-                <h4>Problem</h4>
-                <p>
-                  Real-time games need systems that feel responsive while staying efficient. The
-                  project focused on building a playable loop while managing generation, enemies,
-                  UI, and performance constraints.
-                </p>
-              </div>
-              <div>
-                <h4>Approach</h4>
-                <ul class="case-points">
-                  <li>Built procedural chunks to create a dynamic play space rather than a fixed map.</li>
-                  <li>Implemented enemy spawning and AI behaviour to create pressure and combat flow.</li>
-                  <li>Used object pooling and structured gameplay systems to improve runtime performance.</li>
-                </ul>
-              </div>
-              <div>
-                <h4>What it demonstrates</h4>
-                <p>
-                  Unity/C#, gameplay architecture, systems thinking, optimisation, and real-time
-                  interaction design.
-                </p>
-              </div>
-            </div>
-            <div class="case-footer">
-              <span>Unity</span>
-              <span>C#</span>
-              <span>Game AI</span>
-              <span>Procedural generation</span>
-              <span>Object pooling</span>
-            </div>
+          <article>
+            <time>2020 – 2024</time>
+            <h3>BSc Computer Science</h3>
+            <p>Royal Holloway, University of London</p>
           </article>
-
-          <article class="case-card reveal delay-2">
-            <div class="case-header">
-              <span>Computer vision</span>
-              <h3>LiftLens</h3>
-              <p>
-                A fitness form analysis prototype that uses pose landmarks and geometry to inspect
-                movement from video.
-              </p>
-            </div>
-            <div class="case-body">
-              <div>
-                <h4>Problem</h4>
-                <p>
-                  Exercise feedback is useful only when it is easy to capture. LiftLens explores how
-                  ordinary video can become structured movement feedback without specialist hardware.
-                </p>
-              </div>
-              <div>
-                <h4>Approach</h4>
-                <ul class="case-points">
-                  <li>Used MediaPipe pose landmarks and OpenCV frame processing to detect body positions.</li>
-                  <li>Calculated joint angles with vector geometry to reason about movement quality.</li>
-                  <li>Kept the prototype focused on a squat sample so the core tracking loop could be validated first.</li>
-                </ul>
-              </div>
-              <div>
-                <h4>What it demonstrates</h4>
-                <p>
-                  Computer vision, mathematical reasoning, prototyping discipline, and the ability
-                  to turn AI output into user-facing feedback.
-                </p>
-              </div>
-            </div>
-            <div class="case-footer">
-              <span>Python</span>
-              <span>MediaPipe</span>
-              <span>OpenCV</span>
-              <a href="https://github.com/Azzurre/LiftLens" target="_blank" rel="noreferrer">View repository</a>
-            </div>
+          <div class="eyebrow">Employment</div>
+          <article>
+            <time>2026 – Present</time>
+            <h3>Shift Leader · Boilerhouse</h3>
+            <p>I lead a team of seven on shift, coach new staff and resolve customer issues.</p>
           </article>
-
-          <article class="case-card reveal delay-3">
-            <div class="case-header">
-              <span>Machine learning</span>
-              <h3>World Cup Predictor</h3>
-              <p>
-                A Python tournament simulator that estimates 2026 World Cup win probabilities
-                through generated match data, ML classification, and Monte Carlo runs.
-              </p>
-            </div>
-            <div class="case-body">
-              <div>
-                <h4>Problem</h4>
-                <p>
-                  Tournament outcomes are uncertain and depend on both team strength and bracket
-                  paths. The project needed a repeatable way to simulate that uncertainty.
-                </p>
-              </div>
-              <div>
-                <h4>Approach</h4>
-                <ul class="case-points">
-                  <li>Generated synthetic match data with a Poisson goal model calibrated around international football assumptions.</li>
-                  <li>Trained a logistic regression model using ELO-based features and knockout context.</li>
-                  <li>Ran full tournament simulations many times and backed the code with pytest unit tests.</li>
-                </ul>
-              </div>
-              <div>
-                <h4>What it demonstrates</h4>
-                <p>
-                  Modelling judgment, simulation thinking, CLI structure, testing habits, and
-                  clear explanation of probabilistic results.
-                </p>
-              </div>
-            </div>
-            <div class="case-footer">
-              <span>Python</span>
-              <span>scikit-learn</span>
-              <span>Monte Carlo</span>
-              <span>pytest</span>
-              <a href="https://github.com/Azzurre/World-Cup-Predictor" target="_blank" rel="noreferrer">View repository</a>
-            </div>
+          <article>
+            <time>2019 – 2026</time>
+            <h3>Barista · Benugo</h3>
+            <p>I worked in a busy service team and helped improve daily routines.</p>
           </article>
         </div>
       </section>
-
-      <section class="section github-section">
-        <div class="section-heading reveal">
-          <p class="eyebrow">GitHub pulse</p>
-          <h2>Recent GitHub activity.</h2>
-          <p id="github-status">Loading current repositories from GitHub...</p>
-        </div>
-        <div class="repo-toolbar" id="repo-toolbar" aria-label="Repository filters"></div>
-        <div class="repo-grid" id="repo-grid" aria-live="polite"></div>
-      </section>
-
-      <section class="section role-fit-section" id="role-fit">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Role fit</p>
-          <h2>Where I can contribute quickly.</h2>
-          <p>
-            My strongest direction combines interactive software, applied AI, game systems, and
-            user-focused web engineering. These are the areas where my projects, academic work, and
-            self-directed builds connect most naturally.
-          </p>
-        </div>
-
-        <div class="role-fit-layout">
-          <div class="role-grid">
-            <article class="role-card reveal">
-              <span>Game development</span>
-              <h3>Gameplay systems with a practical engineering base.</h3>
-              <ul class="role-list">
-                <li>Unity and C# work across enemy behaviour, spawning, procedural generation, UI, and object pooling.</li>
-                <li>Comfortable thinking about game feel, runtime performance, player feedback, and readable architecture.</li>
-                <li>Strong interest in growing further in gameplay, tools, simulation, and AI-assisted game systems.</li>
-              </ul>
-              <div class="role-meta">
-                <span>Unity</span>
-                <span>C#</span>
-                <span>Game AI</span>
-              </div>
-            </article>
-
-            <article class="role-card reveal delay-1">
-              <span>Applied AI</span>
-              <h3>AI features that are grounded, explainable, and useful.</h3>
-              <ul class="role-list">
-                <li>RAG, NLP, sentiment analysis, computer vision, simulation, and model-backed prototypes.</li>
-                <li>Focus on turning model output into clear product behaviour rather than isolated experiments.</li>
-                <li>Current MSc work supports stronger foundations in AI systems and optimisation.</li>
-              </ul>
-              <div class="role-meta">
-                <span>Python</span>
-                <span>RAG</span>
-                <span>Computer vision</span>
-              </div>
-            </article>
-
-            <article class="role-card reveal delay-2">
-              <span>Web and product</span>
-              <h3>Interfaces that make technical work easy to understand.</h3>
-              <ul class="role-list">
-                <li>React, Angular, Next.js, APIs, responsive layout, stateful UI, and clear interaction flows.</li>
-                <li>Attention to visual polish, accessibility, loading states, and professional presentation.</li>
-                <li>Able to connect project storytelling with the actual engineering decisions underneath.</li>
-              </ul>
-              <div class="role-meta">
-                <span>React</span>
-                <span>TypeScript</span>
-                <span>APIs</span>
-              </div>
-            </article>
-
-            <article class="role-card reveal delay-3">
-              <span>Software engineering</span>
-              <h3>Reliable fundamentals with strong ownership habits.</h3>
-              <ul class="role-list">
-                <li>Computer science background across algorithms, databases, operating systems, security, and networks.</li>
-                <li>Experience with testing, CLI tools, backend services, data handling, and structured project documentation.</li>
-                <li>Calm communicator with years of pressure-handling experience in a fast-paced service environment.</li>
-              </ul>
-              <div class="role-meta">
-                <span>Testing</span>
-                <span>Systems</span>
-                <span>Teamwork</span>
-              </div>
-            </article>
-          </div>
-
-          <aside class="workflow-card reveal delay-2" aria-label="Working style">
-            <p class="eyebrow">Working style</p>
-            <h3>Prototype quickly, explain clearly, and keep polishing until the experience feels finished.</h3>
-            <div class="workflow-list">
-              <div>
-                <span>01</span>
-                <strong>Understand the user and the constraints.</strong>
-                <p>Start from the real problem, available data, and what the software needs to make easier.</p>
-              </div>
-              <div>
-                <span>02</span>
-                <strong>Build the smallest useful system first.</strong>
-                <p>Get a working loop in place, then improve architecture, feedback, performance, and reliability.</p>
-              </div>
-              <div>
-                <span>03</span>
-                <strong>Make the work readable to other people.</strong>
-                <p>Use clear naming, project structure, documentation, and UI so the decisions can be evaluated quickly.</p>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <section class="section section-grid" id="skills">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Capabilities</p>
-          <h2>Engineering range with an AI direction.</h2>
-          <p>
-            The stack reflects both academic foundations and self-directed builds: from Python ML
-            tooling to React interfaces, C# gameplay systems, backend services, databases, and
-            cloud-aware development.
-          </p>
-        </div>
-        <div class="skill-grid">
-          <article class="skill-card reveal">
-            <span>Languages</span>
-            <h3>Python, C#, JavaScript, TypeScript, C++, Java</h3>
-            <p>Comfortable moving between scripting, frontend, object-oriented systems, and application logic.</p>
-          </article>
-          <article class="skill-card reveal delay-1">
-            <span>Game development</span>
-            <h3>Unity, C#, AI behaviour, procedural systems</h3>
-            <p>Interested in game development roles and experienced with mechanics, enemy systems, UI, optimisation, and real-time architecture.</p>
-          </article>
-          <article class="skill-card reveal delay-2">
-            <span>Web and product</span>
-            <h3>React, Angular, Next.js, APIs, responsive UI</h3>
-            <p>Focused on clear flows, fast pages, accessible interfaces, and sharp product storytelling.</p>
-          </article>
-          <article class="skill-card reveal delay-3">
-            <span>Back-end and systems</span>
-            <h3>Node.js, Express, .NET, SQL, MongoDB, AWS</h3>
-            <p>Developing stronger full-stack foundations across APIs, databases, networking, systems architecture, and cloud deployment concepts.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section timeline-section" id="timeline">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Story</p>
-          <h2>A practical path into software and AI.</h2>
-        </div>
-        <div class="timeline">
-          <article class="timeline-item reveal">
-            <time>Present</time>
-            <div>
-              <h3>MSc Artificial Intelligence</h3>
-              <p>Royal Holloway, University of London. Current focus includes AI systems, optimisation, and applied ML projects.</p>
-            </div>
-          </article>
-          <article class="timeline-item reveal delay-1">
-            <time>2020 - 2024</time>
-            <div>
-              <h3>BSc Computer Science</h3>
-              <p>Royal Holloway, University of London. Covered software engineering, algorithms, databases, operating systems, cryptography, and network security.</p>
-            </div>
-          </article>
-          <article class="timeline-item reveal delay-2">
-            <time>2025 - 2026</time>
-            <div>
-              <h3>Computer Science Society member</h3>
-              <p>Royal Holloway. Engaged in technical discussion, peer learning, AI/software topics, and collaborative sessions.</p>
-            </div>
-          </article>
-          <article class="timeline-item reveal delay-3">
-            <time>2019 - 2026</time>
-            <div>
-              <h3>Benugo, Egham</h3>
-              <p>Built strong communication, multitasking, ownership, and pressure-handling skills in a fast-paced service environment.</p>
-            </div>
-          </article>
-          <article class="timeline-item reveal delay-3">
-            <time>2014</time>
-            <div>
-              <h3>Web Security seminar speaker</h3>
-              <p>Presented web security principles at a Computer Science Student Convention in Greece.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section cv-section" id="cv">
-        <div class="cv-copy reveal">
-          <p class="eyebrow">CV</p>
-          <h2>Current CV and full background.</h2>
-          <p>
-            The CV includes education, selected projects, game-development experience,
-            full-stack skills, work experience, language fluency in English and Greek, and
-            additional eligibility details.
-          </p>
-        </div>
-        <a class="button primary reveal delay-1" href="/assets/resume.pdf" target="_blank" rel="noreferrer">Open resume PDF</a>
-      </section>
-
-      <section class="section contact-section" id="contact">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Contact</p>
-          <h2>Ready for software, AI, and graduate developer opportunities.</h2>
-          <p>
-            I am especially interested in roles where I can combine problem solving, practical
-            engineering, game-development thinking, AI systems, and user-focused product work.
-          </p>
-        </div>
-        <div class="contact-grid">
-          <a class="contact-card reveal" href="mailto:dimitrios.devliotis@gmail.com?subject=Portfolio%20opportunity">
-            <span>Email</span>
-            <strong>dimitrios.devliotis@gmail.com</strong>
-          </a>
-          <a class="contact-card reveal delay-1" href="https://uk.linkedin.com/in/dimitriosdevliotis" target="_blank" rel="noreferrer">
-            <span>LinkedIn</span>
-            <strong>linkedin.com/in/dimitriosdevliotis</strong>
-          </a>
-          <a class="contact-card reveal delay-2" href="https://github.com/Azzurre" target="_blank" rel="noreferrer">
-            <span>GitHub</span>
-            <strong>github.com/Azzurre</strong>
-          </a>
-        </div>
+      <section class="block" id="contact">
+        <h2>Get in touch<span>.</span></h2>
+        <p>I’m open to software development, AI and gameplay engineering roles.</p>
+        <a class="email" href="mailto:dimitrios.devliotis@gmail.com"
+          >dimitrios.devliotis@gmail.com <svg><use href="#out" /></svg
+        ></a>
       </section>
     </main>
-
-    <footer class="site-footer">
-      <span>Dimitrios Devliotis</span>
-      <span>Software Developer | AI | Games | Web</span>
+    <footer class="wrap">
+      <small>© Dimitrios Devliotis</small
+      ><a href="https://github.com/Azzurre"
+        >GitHub <svg><use href="#out" /></svg></a
+      ><a href="https://www.linkedin.com/in/dimitriosdevliotis/"
+        >LinkedIn <svg><use href="#out" /></svg></a
+      ><a href="#home" aria-label="Back to top"
+        ><svg class="up"><use href="#arrow" /></svg
+      ></a>
     </footer>
-
-    <script src="/assets/site.js?v=20260515-no-progress-bar" defer></script>
   </body>
 </html>

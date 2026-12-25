@@ -3,8 +3,8 @@
   "short_name": "Dimitrios",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#101318",
-  "theme_color": "#101318",
+  "background_color": "#fafaf8",
+  "theme_color": "#fafaf8",
   "icons": [
     {
       "src": "/assets/favicon.svg",
