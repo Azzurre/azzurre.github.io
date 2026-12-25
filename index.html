@@ -22,14 +22,18 @@
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       try {
+        if (localStorage.getItem("portfolio-motion") === "off")
+          document.documentElement.dataset.motion = "off";
         const mode = localStorage.getItem("portfolio-theme");
         if (mode === "dark" || (!mode && matchMedia("(prefers-color-scheme: dark)").matches))
           document.documentElement.dataset.theme = "dark";
       } catch {}
     </script>
-    <link rel="stylesheet" href="assets/site.css?v=26.12" />
-    <script defer src="assets/site.js?v=26.12"></script>
-    <script defer src="assets/sculpture.js?v=26.12"></script>
+    <link rel="stylesheet" href="assets/site.css?v=26.12.2" />
+    <script defer src="assets/site.js?v=26.12.2"></script>
+    <script defer src="assets/sculpture.js?v=26.12.2"></script>
+    <script defer src="assets/codefield.js?v=1"></script>
+    <script defer src="assets/story.js?v=1"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -75,6 +79,9 @@
           ><a href="#contact">Contact</a>
         </nav>
         <div class="tools">
+          <button class="icon" id="effects" aria-label="Pause page motion" title="Pause page motion">
+            <svg><use href="#pause" /></svg>
+          </button>
           <button class="icon" id="theme" aria-label="Toggle dark mode">
             <svg><use href="#moon" /></svg>
           </button>
@@ -99,15 +106,15 @@
           <div class="status"><i></i>Available for work</div>
           <h1>Dimitrios<br />Devliotis<span>.</span></h1>
           <p>
-            Software developer and AI MSc graduate based in Staines, UK. I build AI tools, computer vision
-            systems and games.
+            Software developer and AI MSc graduate based in Staines, UK. I build AI tools for sport,
+            computer vision systems and games.
           </p>
           <div class="actions">
             <a class="btn primary" href="#work"
               >Explore work <svg class="down"><use href="#arrow" /></svg
             ></a>
             <a class="btn" href="#contact"
-              >Get in touch <svg><use href="#out" /></svg
+              >My story <svg class="down"><use href="#arrow" /></svg
             ></a>
           </div>
         </div>
@@ -324,26 +331,124 @@
         </details>
       </section>
       <section class="block split" id="about">
-        <h2>About me<span>.</span></h2>
-        <div>
-          <p class="lead">I like building software that helps people see what’s behind a result.</p>
-          <p>
-            In my MSc research, that meant asking how sure a model was about a cluster. In FightIQ, it means
-            letting someone check the source of an answer. In LiftLens, it’s showing how a squat changes
-            from one rep to the next.
-          </p>
-          <p>
-            Outside software, I lead shifts at Boilerhouse. Seven years in customer service have taught me
-            how to explain a problem, listen and make decisions under pressure. I speak English and Greek.
-          </p>
-          <p>
-            I gave a web security seminar at a student convention in Greece in 2014. More recently, I
-            discussed AI and software development with other members of Royal Holloway&rsquo;s Computer
-            Science Society.
-          </p>
+        <div class="story-art">
+          <h2>About me<span>.</span></h2>
+          <div class="hand" aria-hidden="true">
+            <img src="assets/hand/poster.webp" loading="lazy" width="800" height="800" alt="" />
+            <canvas width="640" height="640" id="gesture"></canvas>
+          </div>
+          <div class="chapters" role="group" aria-label="About me chapters">
+            <a href="#motivation" aria-label="What motivates me">01</a>
+            <a href="#origins" aria-label="Where I started">02</a>
+            <a href="#sport" aria-label="Sport and software">03</a>
+            <a href="#research" aria-label="Research">04</a>
+            <a href="#team" aria-label="Teamwork and ambitions">05</a>
+          </div>
+        </div>
+        <div class="story">
+          <article id="motivation">
+            <div class="eyebrow">What motivates me</div>
+            <h3>Was my last squat as deep as my first?</h3>
+            <p>
+              A lot of my projects start with the things I enjoy away from a keyboard. Lifting is one of
+              them. You can watch a set of squats back three times and still wonder what changed between
+              reps.
+            </p>
+            <p>
+              I built LiftLens because I wanted a beginner to know what to look for. Tracking knees and hips
+              was the first step. Then I had to decide when a rep began, which frames to trust and how to
+              make the result useful to someone standing in a gym.
+            </p>
+            <p>
+              My favourite part is the knee angle graph. All that geometry and video processing comes down
+              to a line you can read between sets.
+            </p>
+            <button class="textLink" data-id="lift" aria-haspopup="dialog">
+              Inside LiftLens <svg><use href="#out" /></svg>
+            </button>
+          </article>
+          <article id="origins">
+            <div class="eyebrow">Where I started</div>
+            <h3>From a talk in Greece to a world of my own.</h3>
+            <p>
+              In 2014, I gave a seminar on web security at a student convention in Greece. I liked the
+              challenge of making a technical idea click for someone else. At Royal Holloway, University of
+              London, I got to do that through something people could play.
+            </p>
+            <p>
+              For my Computer Science degree I made Asteroid Miner, a 3D shooter in Unity. I wrote the C#
+              systems that generate terrain, spawn enemies and decide how they behave. Games made me care
+              about timing. A player can feel a frame drop long before they know what caused it.
+            </p>
+            <button class="textLink" data-id="asteroid" aria-haspopup="dialog">
+              Explore Asteroid Miner <svg><use href="#out" /></svg>
+            </button>
+          </article>
+          <article id="sport">
+            <div class="eyebrow">Sport and software</div>
+            <h3>I bring code to sports debates.</h3>
+            <p>
+              How much does reach matter in a UFC matchup? How much can the World Cup draw change a team’s
+              chances? I’ve built models to explore both questions, from comparing fighters’ physical
+              attributes to simulating entire tournaments.
+            </p>
+            <p>
+              Combat sports also gave me a reason to build FightIQ. When I ask about a fighter, I want to
+              see where the answer came from. I built a system that searches local documents, brings in web
+              sources when needed and lets me check the evidence myself.
+            </p>
+            <p>
+              One idea I’d love to explore next is taking what I’ve learned from tracking squats and using
+              it to study the mechanics of a punch.
+            </p>
+            <button class="textLink" data-id="fight" aria-haspopup="dialog">
+              How FightIQ works <svg><use href="#out" /></svg>
+            </button>
+          </article>
+          <article id="research">
+            <div class="eyebrow">My MSc in Artificial Intelligence</div>
+            <h3>What I learnt when K-Means won.</h3>
+            <p>
+              I went back to Royal Holloway for my master’s. For my dissertation I built a Gaussian mixture
+              model from scratch in Python and NumPy. On clean synthetic data it reached 99.67% training
+              accuracy. Then I tested it on Iris and Wine. A simpler algorithm, K-Means, beat it on both.
+            </p>
+            <p>
+              That comparison changed the question for me. When is extra complexity worth it? Sometimes you
+              need to know how uncertain a prediction is. Sometimes all you need is a good grouping. I want
+              to be the engineer who knows which problem we’re solving.
+            </p>
+            <button class="textLink" data-id="clusters" aria-haspopup="dialog">
+              Read about the experiments <svg><use href="#out" /></svg>
+            </button>
+          </article>
+          <article id="team">
+            <div class="eyebrow">How I work</div>
+            <h3>What leading a shift taught me about software.</h3>
+            <p>
+              I’ve spent seven years in customer service, from working as a barista at Benugo to leading a
+              team of seven at Boilerhouse. When I’m coaching a new starter during a rush, I can tell pretty
+              quickly whether my explanation helped. If it didn’t, it’s on me to find a better one.
+            </p>
+            <p>
+              I bring that habit to software. I like talking through a tricky decision with other
+              developers, as I did in Royal Holloway’s Computer Science Society. I’m just as interested in
+              watching someone use an interface for the first time and seeing where they hesitate.
+            </p>
+            <p>
+              I also sketch out product ideas of my own, from logging a gym session with a tap of a phone to
+              helping car enthusiasts in Greece find local meetups. I like thinking through the small
+              details that would make someone come back a second time.
+            </p>
+            <p>
+              I’m based in Staines in the UK and speak English and Greek. I want to grow as an AI and
+              software engineer on a team where I can follow an idea from the first Python experiment to the
+              screen someone uses every day.
+            </p>
+          </article>
           <dl id="skills">
             <dt>AI &amp; data</dt>
-            <dd>Python, NumPy, scikit-learn, OpenCV, ChromaDB</dd>
+            <dd>Python, NumPy, scikit-learn, OpenCV, MediaPipe, ChromaDB</dd>
             <dt>Web &amp; APIs</dt>
             <dd>TypeScript, React, Node.js, FastAPI, SQL</dd>
             <dt>Games</dt>

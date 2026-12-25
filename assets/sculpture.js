@@ -23,15 +23,16 @@
   let playing = !reduced.matches;
   const motion = document.getElementById("motion");
 
+  let turn = 0;
   function draw() {
     const dark = document.documentElement.dataset.theme === "dark";
     const w = canvas.width,
       h = canvas.height;
     ctx.clearRect(0, 0, w, h);
     const [, radius, count, curve] = shapes[index];
-    const a = -0.38 + 0.38 * sin(phase),
-      b = 0.34 * cos(phase * 0.76);
-    const tilt = -0.38 + 0.13 * sin(phase);
+    const a = turn * 0.85 - 0.38 + 0.38 * sin(phase),
+      b = turn * 1.8 + 0.34 * cos(phase * 0.76);
+    const tilt = turn * 0.72 - 0.38 + 0.13 * sin(phase);
     function project(t) {
       const [x, y, z] = curve(t);
       const v = y * cos(a) - z * sin(a),
@@ -92,8 +93,12 @@
     ctx.restore();
   }
   function tick(now) {
-    if (!playing || !visible) return;
+    if (!playing || !visible || document.documentElement.dataset.motion === "off") return;
     if (now - last >= 1000 / 30) {
+      if (!reduced.matches) {
+        const target = Math.min(1, scrollY / Math.max(480, innerHeight * 0.78));
+        turn += (target - turn) * 0.19;
+      }
       phase += Math.min(now - last, 65) * 0.00036;
       last = now;
       draw();
@@ -102,9 +107,10 @@
   }
   function sync() {
     cancelAnimationFrame(frame);
-    motion.setAttribute("aria-label", playing ? "Pause rotation" : "Play rotation");
-    motion.querySelector("use").setAttribute("href", playing ? "#pause" : "#play");
-    if (playing && visible) frame = requestAnimationFrame(tick);
+    const running = playing && document.documentElement.dataset.motion !== "off";
+    motion.setAttribute("aria-label", running ? "Pause rotation" : "Play rotation");
+    motion.querySelector("use").setAttribute("href", running ? "#pause" : "#play");
+    if (running && visible) frame = requestAnimationFrame(tick);
   }
   function change(step) {
     index = (index + step + shapes.length) % shapes.length;
@@ -115,6 +121,12 @@
   document.querySelector("#prev").onclick = () => change(-1);
   document.querySelector("#next").onclick = () => change(1);
   motion.onclick = () => {
+    if (document.documentElement.dataset.motion === "off") {
+      document.getElementById("effects").click();
+      playing = true;
+      sync();
+      return;
+    }
     playing = !playing;
     sync();
   };
@@ -128,9 +140,12 @@
     canvas.height = Math.round(canvas.clientHeight * ratio);
     if (canvas.width && canvas.height) draw();
   }).observe(canvas);
-  new MutationObserver(draw).observe(document.documentElement, {
+  new MutationObserver(() => {
+    draw();
+    sync();
+  }).observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["data-theme"],
+    attributeFilter: ["data-theme", "data-motion"],
   });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;

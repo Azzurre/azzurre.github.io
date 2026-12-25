@@ -95,19 +95,52 @@ repos.addEventListener(
   },
   { once: true },
 );
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const reveal = new IntersectionObserver((entries) => {
-    for (const entry of entries)
-      if (entry.isIntersecting) {
-        entry.target.animate(
-          [
-            { opacity: 0.35, transform: "translateY(18px)" },
-            { opacity: 1, transform: "none" },
-          ],
-          { duration: 520, easing: "cubic-bezier(.2,.7,.25,1)" },
-        );
-        reveal.unobserve(entry.target);
-      }
-  });
-  document.querySelectorAll(".project,.split,#contact").forEach((el) => reveal.observe(el));
+
+const effects = document.getElementById("effects");
+const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+function effectLabel() {
+  const label = root.dataset.motion === "off" ? "Resume page motion" : "Pause page motion";
+  effects.title = label;
+  effects.setAttribute("aria-label", label);
+  effects.querySelector("use").setAttribute("href", root.dataset.motion === "off" ? "#play" : "#pause");
 }
+effects.onclick = () => {
+  root.dataset.motion = root.dataset.motion === "off" ? "on" : "off";
+  try {
+    localStorage.setItem("portfolio-motion", root.dataset.motion);
+  } catch {}
+  effectLabel();
+};
+effectLabel();
+const entrances = new Set();
+const reveal = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const el = entry.target;
+      reveal.unobserve(el);
+      if (lessMotion.matches || root.dataset.motion === "off") continue;
+      const start = el.matches(".project")
+        ? "perspective(1300px) translateY(42px) rotateX(7deg) scale(.96)"
+        : "translateY(26px)";
+      const anim = el.animate(
+        [
+          { opacity: 0.28, transform: start },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 680, easing: "cubic-bezier(.19,.75,.2,1)" },
+      );
+      entrances.add(anim);
+      anim.onfinish = anim.oncancel = () => entrances.delete(anim);
+    }
+  },
+  { threshold: 0.03 },
+);
+function stopEntrances() {
+  if (lessMotion.matches || root.dataset.motion === "off") for (const anim of entrances) anim.cancel();
+}
+new MutationObserver(stopEntrances).observe(root, { attributes: true, attributeFilter: ["data-motion"] });
+lessMotion.addEventListener("change", stopEntrances);
+document
+  .querySelectorAll(".project,.story article,#timeline article,#contact")
+  .forEach((el) => reveal.observe(el));
