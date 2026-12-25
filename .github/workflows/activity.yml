@@ -1,0 +1,44 @@
+name: Public GitHub activity
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: portfolio-activity
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: true
+      - name: Collect public profile data
+        run: node tools/activity.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Publish changed data only on a separate branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=refs/heads/portfolio-activity
+          blob=$(git hash-object -w activity.json)
+          tree=$(printf '100644 blob %s\tactivity.json\n' "$blob" | git mktree)
+          parents=()
+          if git ls-remote --exit-code origin "$ref" >/dev/null; then
+            git fetch --depth=1 origin "$ref"
+            if [ "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$tree" ]; then
+              echo "Profile unchanged"
+              exit 0
+            fi
+            parents=(-p FETCH_HEAD)
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Refresh public activity data")
+          git push origin "$commit:$ref"
